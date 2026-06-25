@@ -1,0 +1,96 @@
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:ital,wght@0,400;0,500;0,700;1,400&family=Playfair+Display:wght@400;500;600;700&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --background: 40 33% 97%;
+    --foreground: 192 10% 15%;
+    --card: 40 33% 97%;
+    --card-foreground: 192 10% 15%;
+    --popover: 0 0% 100%;
+    --popover-foreground: 192 10% 15%;
+    --primary: 327 82% 45%;
+    --primary-foreground: 0 0% 100%;
+    --secondary: 210 40% 96.1%;
+    --secondary-foreground: 192 10% 15%;
+    --muted: 40 20% 94%;
+    --muted-foreground: 0 0% 48%;
+    --accent: 40 20% 94%;
+    --accent-foreground: 192 10% 15%;
+    --destructive: 0 96% 30%;
+    --destructive-foreground: 0 0% 100%;
+    --border: 36 18% 88%;
+    --input: 36 18% 88%;
+    --ring: 327 82% 45%;
+    --radius: 0rem;
+
+    --color-primary-pink: #CB187C;
+    --color-primary-hover: #AB1268;
+    --color-deep-red: #9B0401;
+    --color-dark: #111111;
+    --color-dark-light: #1f1f1f;
+    --color-body-text: #7A7A7A;
+    --color-heading: #222829;
+    --color-light-grey: #FBF9F6;
+    --color-marquee-dot: #DFDCD8;
+    --color-newsletter-heading: #F1EEE9;
+  }
+
+  .dark {
+    --background: 192 10% 5%;
+    --foreground: 40 33% 97%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  body {
+    font-family: 'DM Sans', sans-serif;
+    background: var(--color-light-grey);
+    color: var(--color-body-text);
+    @apply antialiased;
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    font-family: 'Playfair Display', serif;
+    font-weight: 500;
+    text-transform: uppercase;
+    letter-spacing: -0.02em;
+    color: var(--color-heading);
+  }
+}
+
+/* Marquee animation */
+@keyframes marquee-scroll {
+  0% { transform: translateX(0); }
+  100% { transform: translateX(-50%); }
+}
+
+.animate-marquee {
+  animation: marquee-scroll 20s linear infinite;
+}
+
+/* Bounce arrow */
+@keyframes bounce-arrow {
+  0%, 100% { transform: translateY(-4px); }
+  50% { transform: translateY(6px); }
+}
+
+.animate-bounce-arrow {
+  animation: bounce-arrow 3s ease-in-out infinite;
+}
+
+/* Hide scrollbar */
+.hide-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.hide-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
